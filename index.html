@@ -1,39 +1,70 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>Dublin Delivery Simulator</title>
-<style>
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0f17;font-family:sans-serif}
-#tela{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
-#carregando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9c7;gap:18px}
-#carregando b{color:#ff8a1f;font-size:26px;letter-spacing:1px}
-#barra{width:min(70vw,420px);height:10px;background:#223;border-radius:6px;overflow:hidden}
-#barra i{display:block;height:100%;width:0;background:#ff8a1f}
-#carregando small{opacity:.7}
-</style>
+  <script type="module" crossorigin src="./assets/index-CKESJmDu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJyiTaM2.css">
 </head>
 <body>
-<canvas id="tela" tabindex="-1"></canvas>
-<div id="carregando"><b>DUBLIN DELIVERY SIMULATOR</b><div id="barra"><i></i></div><small>Carregando... (primeira vez demora um pouco, use Wi-Fi)</small><small>Mapa © OpenStreetMap contributors</small></div>
-<script src="Build/webgl.loader.js"></script>
-<script>
-var tela=document.getElementById("tela");
-function ajusta(){var r=window.devicePixelRatio||1;var lim=/Android|iPhone|iPad/i.test(navigator.userAgent)?1.5:2;window.__dpr=Math.min(r,lim);}
-ajusta();
-createUnityInstance(tela,{
-  dataUrl:"Build/webgl.data.unityweb",
-  frameworkUrl:"Build/webgl.framework.js.unityweb",
-  codeUrl:"Build/webgl.wasm.unityweb",
-  streamingAssetsUrl:"StreamingAssets",
-  companyName:"Delivery Dublin",
-  productName:"Dublin Delivery Simulator",
-  productVersion:"1.0.0",
-  devicePixelRatio:window.__dpr
-},function(p){document.querySelector("#barra i").style.width=(p*100)+"%";})
-.then(function(){document.getElementById("carregando").remove();})
-.catch(function(e){document.querySelector("#carregando small").textContent="Não deu pra abrir o jogo neste aparelho: "+e;});
-</script>
+<div id="app"></div>
+
+<!-- tela inicial -->
+<div id="menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-box">
+    <h1>Dublin Delivery Simulator</h1>
+    <div class="line"></div>
+    <p class="lead">Você é entregador de bike no centro de Dublin. Pegue o pedido no restaurante, siga o GPS e entregue antes do tempo acabar.</p>
+    <h3>Escolha o entregador</h3>
+    <div id="heroes" class="heroes"></div>
+    <div id="loadwrap" class="loadwrap"><div id="loadbar"></div><span id="loadtxt">Carregando a cidade…</span></div>
+    <button id="play" class="btn big" disabled>Começar o turno</button>
+    <p class="credits">Mapa © OpenStreetMap contributors · Modelos: Mixamo, patrakeevasveta, Akram.Rashid, MR.Sirapop, comrade1280 (CC BY 4.0), ônibus SamhailB17 (Sketchfab), rgsdev (CC0) · Texturas Poly Haven (CC0)</p>
+  </div>
+</div>
+
+<!-- jogo -->
+<div id="hud" class="hidden">
+  <div class="top">
+    <div><b id="hMoney">€300</b><span id="hDay">Dia 1</span></div>
+    <div><span id="hDeliv">0 entregas</span><span id="hSpeed">0 km/h</span></div>
+    <div class="stars" id="hStars">★ 5.0</div>
+  </div>
+  <div id="phone" class="phone">
+    <div class="ph-head" id="pTitle">Online</div>
+    <div class="ph-body">
+      <img id="pArrow" src="./ui/seta.png" alt="" />
+      <div id="pBig">…</div>
+      <div id="pSub">Procurando pedidos…</div>
+      <div id="pBtns" class="ph-btns hidden">
+        <button id="bDecline" class="btn grey">Recusar</button>
+        <button id="bAccept" class="btn green">Aceitar</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div class="side">
+    <button id="bCam" class="btn ghost">CAM</button>
+    <button id="bShop" class="btn ghost">LOJA</button>
+  </div>
+  <button id="bBell" class="btn ghost bell">TRIM</button>
+  <div id="touch" class="touch">
+    <button data-k="left">◀</button><button data-k="right">▶</button>
+    <button data-k="brake">■</button><button data-k="gas">▲</button>
+  </div>
+  <div class="keys">WASD ou setas · C câmera · B campainha · L loja</div>
+</div>
+
+<!-- loja (mesmos produtos e fotos do jogo) -->
+<div id="shop" class="screen hidden">
+  <div class="shop-box">
+    <div class="shop-head"><h2>Loja do Entregador</h2><b id="sMoney">€300</b><button id="sClose" class="btn grey">Fechar</button></div>
+    <div id="shopTabs" class="tabs"></div>
+    <div id="shopList" class="shop-list"></div>
+  </div>
+</div>
+
 </body>
 </html>

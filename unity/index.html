@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+<title>Dublin Delivery Simulator</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0f17;font-family:sans-serif}
+#tela{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+#carregando{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9c7;gap:18px}
+#carregando b{color:#ff8a1f;font-size:26px;letter-spacing:1px}
+#barra{width:min(70vw,420px);height:10px;background:#223;border-radius:6px;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:#ff8a1f}
+#carregando small{opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="tela" tabindex="-1"></canvas>
+<div id="carregando"><b>DUBLIN DELIVERY SIMULATOR</b><div id="barra"><i></i></div><small>Carregando... (primeira vez demora um pouco, use Wi-Fi)</small><small>Mapa © OpenStreetMap contributors</small></div>
+<script src="Build/webgl.loader.js"></script>
+<script>
+var tela=document.getElementById("tela");
+function ajusta(){var r=window.devicePixelRatio||1;var lim=/Android|iPhone|iPad/i.test(navigator.userAgent)?1.5:2;window.__dpr=Math.min(r,lim);}
+ajusta();
+createUnityInstance(tela,{
+  dataUrl:"Build/webgl.data.unityweb",
+  frameworkUrl:"Build/webgl.framework.js.unityweb",
+  codeUrl:"Build/webgl.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",
+  companyName:"Delivery Dublin",
+  productName:"Dublin Delivery Simulator",
+  productVersion:"1.0.0",
+  devicePixelRatio:window.__dpr
+},function(p){document.querySelector("#barra i").style.width=(p*100)+"%";})
+.then(function(){document.getElementById("carregando").remove();})
+.catch(function(e){document.querySelector("#carregando small").textContent="Não deu pra abrir o jogo neste aparelho: "+e;});
+</script>
+</body>
+</html>
