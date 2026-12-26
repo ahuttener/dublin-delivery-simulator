@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>Dublin Delivery Simulator</title>
-  <script type="module" crossorigin src="./assets/index-C-2UYT0R.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQfZGzsM.css">
+  <script type="module" crossorigin src="./assets/index-BUE78SD0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTt-FJav.css">
 </head>
 <body>
 <div id="app"></div>
@@ -14,10 +14,12 @@
 <div id="menu" class="screen">
   <div class="menu-bg"></div>
   <div class="menu-box">
-    <h1>Dublin Delivery Simulator</h1>
+    <h1 class="logo"><img src="./ui/logo.png" alt="Dublin Delivery Simulator" /></h1>
     <div class="langs"><button id="lPT" class="btn">PT</button><button id="lEN" class="btn">EN</button></div>
     <div class="line"></div>
-    <p class="lead" data-t>Você é entregador de bike no centro de Dublin. Pegue o pedido no restaurante, siga o GPS e entregue antes do tempo acabar.</p>
+    <p class="lead" id="lead"></p>
+    <h3 data-t>Escolha a cidade</h3>
+    <div id="cities" class="cities"><button class="btn" data-c="dublin">Dublin</button><button class="btn" data-c="cork">Cork</button><button class="btn" data-c="galway">Galway</button></div>
     <h3 data-t>Escolha o entregador</h3>
     <div id="heroes" class="heroes"></div>
     <div id="loadwrap" class="loadwrap"><div id="loadbar"></div><span id="loadtxt" data-t>Carregando a cidade…</span></div>
